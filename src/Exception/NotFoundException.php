@@ -10,7 +10,7 @@ namespace Garden\Git\Exception;
 /**
  * Exception thrown when something couldn't be found.
  */
-class NotFoundException extends GitException {
+final class NotFoundException extends GitException {
 
     /**
      * Constructor.

@@ -20,7 +20,7 @@ use Garden\Git\File\RenamedFile;
  * Notable limitations:
  * - Files with 2 different staged/unstaged statuses will only have their staged status reflected.
  */
-class Status {
+final class Status {
 
     private const CHAR_ADDED = "A";
     private const CHAR_ADD_UNSTAGED = "?";

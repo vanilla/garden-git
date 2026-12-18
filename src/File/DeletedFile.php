@@ -10,4 +10,4 @@ namespace Garden\Git\File;
 /**
  * Represents a deleted file.
  */
-class DeletedFile extends AbstractFile {}
+final class DeletedFile extends AbstractFile {}

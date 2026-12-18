@@ -10,7 +10,7 @@ namespace Garden\Git\File;
 /**
  * Represents a git ignored file.
  */
-class IgnoredFile extends AbstractFile {
+final class IgnoredFile extends AbstractFile {
 
     /**
      * Overridden because ignored files can't be staged or unstaged.

@@ -12,7 +12,7 @@ use Garden\Git\Exception\GitException;
 /**
  * Represents a git branch.
  */
-class Branch extends PartialBranch {
+final class Branch extends PartialBranch {
 
     /** @var string */
     private $commitHash;
@@ -61,7 +61,7 @@ class Branch extends PartialBranch {
                 throw new GitException("Only parsing of remote upstreams is implemented.");
             }
 
-            $fullRemotePath = preg_replace('/^refs\/remotes\//', '', $upstream);
+            $fullRemotePath = preg_replace('/^refs\/remotes\//', '', $upstream) ?? $upstream;
             $remotePathPieces = explode("/", $fullRemotePath);
             if (count($remotePathPieces) < 2) {
                 throw new GitException('Could not find a remote name in remote upstream ref: ' . $fullRemotePath);
@@ -108,6 +108,7 @@ FORMAT;
     /**
      * @return string
      */
+    #[\Override]
     public function getCommitish(): string {
         return $this->name;
     }

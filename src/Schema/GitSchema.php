@@ -14,7 +14,7 @@ use Garden\Schema\ValidationException;
 /**
  * Schema that throws GitExceptions instead of ValidationExceptions.
  */
-class GitSchema extends Schema {
+final class GitSchema extends Schema {
 
     /**
      * Overridden to throw the correct type of exception.
@@ -22,6 +22,7 @@ class GitSchema extends Schema {
      * @inheritDoc
      * @throws GitException
      */
+    #[\Override]
     public function validate($data, $options = []) {
         try {
             return parent::validate($data, $options);

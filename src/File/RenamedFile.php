@@ -10,7 +10,7 @@ namespace Garden\Git\File;
 /**
  * Represents a renamed file.
  */
-class RenamedFile extends AbstractFile {
+final class RenamedFile extends AbstractFile {
 
     /** @var string */
     private $oldPath;

@@ -10,11 +10,12 @@ namespace Garden\Git;
 /**
  * Pointer to the current HEAD commit.
  */
-class Head implements CommitishInterace {
+final class Head implements CommitishInterace {
 
     /**
      * @return string
      */
+    #[\Override]
     public function getCommitish(): string {
         return 'HEAD';
     }

@@ -15,7 +15,7 @@ use Garden\Schema\ValidationException;
 /**
  * Represents a git commit.
  */
-class Commit implements AuthorableInterface, CommitishInterace {
+final class Commit implements AuthorableInterface, CommitishInterace {
 
     /** @var string */
     private $hash;
@@ -74,12 +74,12 @@ FORMAT;
             $fieldName = $splitLine[0] ?? null;
             $fieldValue = $splitLine[1] ?? null;
             $fieldValue = trim($fieldValue ?? '');
-            if ($fieldName && str_contains(strtolower($fieldName), 'email')) {
+            if ($fieldName !== null && str_contains(strtolower($fieldName), 'email')) {
                 // Git screws up :trim on emails sometimes so we'll do it ourselves.
                 $fieldValue = trim($fieldValue, "<>");
             }
 
-            $data[$fieldName] = $fieldValue;
+            $data[$fieldName ?? ''] = $fieldValue;
         }
         return $data;
     }
@@ -97,6 +97,7 @@ FORMAT;
     /**
      * @return string
      */
+    #[\Override]
     public function getCommitish(): string {
         return $this->hash;
     }
@@ -111,6 +112,7 @@ FORMAT;
     /**
      * @return \DateTimeInterface
      */
+    #[\Override]
     public function getDate(): \DateTimeInterface {
         return $this->date;
     }
@@ -118,6 +120,7 @@ FORMAT;
     /**
      * @return Author
      */
+    #[\Override]
     public function getAuthor(): Author {
         return $this->author;
     }
