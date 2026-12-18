@@ -48,8 +48,8 @@ class BranchTest extends GitTestCase {
 
     /**
      * Test that we validate existing branch names.
-     * @depends testCreateBranch
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreateBranch')]
     public function testAddExistingBranch() {
         $this->expectExceptionMessage('Branch already exists');
         $this->repo()->createBranch("my-branch", new Git\Head());
@@ -72,8 +72,8 @@ class BranchTest extends GitTestCase {
     }
 
     /**
-     * @depends testSwitchBranch
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testSwitchBranch')]
     public function testCurrentBranch() {
         $this->assertEquals('main', $this->repo()->currentBranch()->getName());
         $this->repo()->switchBranch($this->repo()->getBranch('not-main'));
@@ -113,8 +113,8 @@ class BranchTest extends GitTestCase {
      * @param string $input
      * @param string $expectedMessage
      *
-     * @dataProvider provideParseErrors
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideParseErrors')]
     public function testParseErrors(string $input, string $expectedMessage) {
         $this->expectExceptionMessage($expectedMessage);
         Git\Branch::fromGitOutputLine($input);
@@ -134,8 +134,8 @@ class BranchTest extends GitTestCase {
     }
 
     /**
-     * @depends testDeleteBranch
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testDeleteBranch')]
     public function testDeleteCheckedOutBranch() {
         $this->expectExceptionMessage('Cannot delete the checked out branch');
         $this->repo()->deleteBranch($this->repo()->currentBranch());

@@ -17,7 +17,7 @@ class GitException extends \Exception {
     /**
      * @inheritdoc
      */
-    public function __construct($message = "", $code = 500, \Throwable $previous = null) {
+    public function __construct($message = "", $code = 500, ?\Throwable $previous = null) {
         if (class_exists(TestGitRepository::class, false)) {
             $message .= TestGitRepository::getExceptionDebugMessage();
         }

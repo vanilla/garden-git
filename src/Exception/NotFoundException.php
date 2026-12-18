@@ -19,7 +19,7 @@ class NotFoundException extends GitException {
      * @param string $reference A refernce to identify the item that couldn't be found.
      * @param \Throwable|null $previous
      */
-    public function __construct(string $type, string $reference, \Throwable $previous = null) {
+    public function __construct(string $type, string $reference, ?\Throwable $previous = null) {
         $message = sprintf("%s Not Found: '%s'", ucfirst($type), $reference);
         parent::__construct($message, 404, $previous);
     }

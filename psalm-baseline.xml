@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.44.0@810b702c46c6ea83f85d37235b687ac99ddddbec">
+  <file src="src/Author.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Author]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/Branch.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Branch]]></code>
+    </ClassMustBeFinal>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getCommitish(): string {]]></code>
+    </MissingOverrideAttribute>
+    <PossiblyNullArgument>
+      <code><![CDATA[$fullRemotePath]]></code>
+    </PossiblyNullArgument>
+  </file>
+  <file src="src/Commit.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Commit]]></code>
+    </ClassMustBeFinal>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getAuthor(): Author {]]></code>
+      <code><![CDATA[public function getCommitish(): string {]]></code>
+      <code><![CDATA[public function getDate(): \DateTimeInterface {]]></code>
+    </MissingOverrideAttribute>
+    <PossiblyNullArrayOffset>
+      <code><![CDATA[$data]]></code>
+    </PossiblyNullArrayOffset>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$fieldName]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/Exception/GitException.php">
+    <MissingParamType>
+      <code><![CDATA[$code]]></code>
+      <code><![CDATA[$message]]></code>
+    </MissingParamType>
+  </file>
+  <file src="src/Exception/NotFoundException.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[NotFoundException]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/File/AddedFile.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[AddedFile]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/File/DeletedFile.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[DeletedFile]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/File/IgnoredFile.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[IgnoredFile]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/File/ModifiedFile.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[ModifiedFile]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/File/RenamedFile.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[RenamedFile]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/Head.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Head]]></code>
+    </ClassMustBeFinal>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getCommitish(): string {]]></code>
+    </MissingOverrideAttribute>
+  </file>
+  <file src="src/PartialBranch.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getCommitish(): string {]]></code>
+    </MissingOverrideAttribute>
+  </file>
+  <file src="src/Remote.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Remote]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/Repository.php">
+    <InvalidArgument>
+      <code><![CDATA[[
+                'push',
+                $branch->getRemoteName(),
+                '--delete',
+                // Be specific that it's a branch
+                // Otherwise we could have mismatch between tags and branches.
+                'refs/heads/' . $branch->getRemoteBranchName(),
+            ]]]></code>
+    </InvalidArgument>
+    <MismatchingDocblockParamType>
+      <code><![CDATA[string|PartialBranch]]></code>
+    </MismatchingDocblockParamType>
+    <MissingReturnType>
+      <code><![CDATA[validateRepositoryExists]]></code>
+    </MissingReturnType>
+    <NullReference>
+      <code><![CDATA[getName]]></code>
+    </NullReference>
+    <PossiblyInvalidMethodCall>
+      <code><![CDATA[getName]]></code>
+      <code><![CDATA[getName]]></code>
+      <code><![CDATA[getName]]></code>
+    </PossiblyInvalidMethodCall>
+    <RedundantCondition>
+      <code><![CDATA[$remoteBranchName]]></code>
+    </RedundantCondition>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$branch->getRemoteBranchName()]]></code>
+      <code><![CDATA[empty($hash)]]></code>
+    </RiskyTruthyFalsyComparison>
+    <TypeDoesNotContainNull>
+      <code><![CDATA[$existingBranch->getName()]]></code>
+    </TypeDoesNotContainNull>
+  </file>
+  <file src="src/Schema/GitSchema.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[GitSchema]]></code>
+    </ClassMustBeFinal>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function validate($data, $options = []) {]]></code>
+    </MissingOverrideAttribute>
+  </file>
+  <file src="src/Status.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Status]]></code>
+    </ClassMustBeFinal>
+  </file>
+  <file src="src/Tag.php">
+    <ClassMustBeFinal>
+      <code><![CDATA[Tag]]></code>
+    </ClassMustBeFinal>
+    <MissingClassConstType>
+      <code><![CDATA[SORT_NEWEST_COMMIT = "-*committerdate"]]></code>
+      <code><![CDATA[SORT_NEWEST_VERSION = "-version:refname"]]></code>
+    </MissingClassConstType>
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getAuthor(): ?Author {]]></code>
+      <code><![CDATA[public function getCommitish(): string {]]></code>
+      <code><![CDATA[public function getDate(): ?\DateTimeInterface {]]></code>
+    </MissingOverrideAttribute>
+  </file>
+</files>

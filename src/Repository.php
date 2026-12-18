@@ -171,7 +171,7 @@ class Repository {
      *
      * @throws GitException
      */
-    public function getTags(CommitishInterace $commitish = null, string $sort = Tag::SORT_NEWEST_COMMIT): array {
+    public function getTags(?CommitishInterace $commitish = null, string $sort = Tag::SORT_NEWEST_COMMIT): array {
         $args = [
             // Notably the `git log` command is considered a "porcelain" command
             // and can be influenced by a user's .gitconfig.
@@ -589,7 +589,7 @@ class Repository {
      * @throws GitException
      * @throws NotFoundException
      */
-    public function createBranch(string $branchName, CommitishInterace $startPoint = null) {
+    public function createBranch(string $branchName, ?CommitishInterace $startPoint = null) {
         $existingBranch = $this->findBranch($branchName);
         if ($existingBranch !== null) {
             throw new GitException('Branch already exists: ' . $branchName);
