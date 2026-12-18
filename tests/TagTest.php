@@ -48,8 +48,8 @@ class TagTest extends GitTestCase {
     /**
      * Test that we can have different tags on different branches.
      *
-     * @depends testCreateAndListTags
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreateAndListTags')]
     public function testTagsOnAnotherBranch() {
         // Make sure times passes.
         sleep(2);
@@ -72,8 +72,8 @@ class TagTest extends GitTestCase {
      * Test that we can create tags ahead of the current commit we are checking,
      * but will only receive tags from the history BEHIND our current commit we're checking.
      *
-     * @depends testCreateAndListTags
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreateAndListTags')]
     public function testTagsAheadOfCurrentCommit(CommitishInterace $initialCommit) {
         $this->dir()->touchFile("commit2");
 

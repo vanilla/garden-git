@@ -44,8 +44,9 @@ class GitTestCase extends TestCase {
      */
     protected function setUp(): void {
         parent::setUp();
-        // prevent from running for tests with @depends
-        if (!!empty($this->requires())) {
+        // prevent from running for tests with a Depends attribute
+        $attributes = (new \ReflectionMethod($this, $this->name()))->getAttributes(\PHPUnit\Framework\Attributes\Depends::class);
+        if (empty($attributes)) {
             $this->resetRepos();
         }
     }

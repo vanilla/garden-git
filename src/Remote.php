@@ -10,7 +10,7 @@ namespace Garden\Git;
 /**
  * Class implementing a git remote for a repository.
  */
-class Remote {
+final class Remote {
 
     /** @var string */
     private $name;

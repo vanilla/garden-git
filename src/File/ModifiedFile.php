@@ -10,5 +10,5 @@ namespace Garden\Git\File;
 /**
  * Represents a modified file.
  */
-class ModifiedFile extends AbstractFile {
+final class ModifiedFile extends AbstractFile {
 }

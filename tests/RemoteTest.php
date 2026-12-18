@@ -37,8 +37,8 @@ class RemoteTest extends GitTestCase {
     /**
      * Test error handling for existing remote.
      *
-     * @depends testAddRemote
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRemote')]
     public function testAddExistingRemote() {
         $this->expectExceptionMessage('Remote already exists');
         $this->repo()->addRemote(new Git\Remote('repo2', './somePath'));
@@ -47,8 +47,8 @@ class RemoteTest extends GitTestCase {
     /**
      * Test fetching remotes.
      *
-     * @depends testAddRemote
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRemote')]
     public function testGetRemotes() {
         // Get a single remote.
         $remotes = $this->repo()->getRemotes();
@@ -58,8 +58,8 @@ class RemoteTest extends GitTestCase {
     }
 
     /**
-     * @depends testAddRemote
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRemote')]
     public function testCheckoutBranchFromRemote() {
         $repo2Remote = $this->repo()->getRemote('repo2');
         $branch = $this->repo()->createBranchFromRemote(
@@ -75,16 +75,16 @@ class RemoteTest extends GitTestCase {
 
     /**
      * Make sure we validate existing branches.
-     * @depends testCheckoutBranchFromRemote
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCheckoutBranchFromRemote')]
     public function testCheckoutBranchFromRemoteDuplicate() {
         $this->expectExceptionMessage('Branch already exists');
         $this->testCheckoutBranchFromRemote();
     }
 
     /**
-     * @depends testCheckoutBranchFromRemote
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCheckoutBranchFromRemote')]
     public function testPushExistingToRemote() {
         $this->dir()->touchFile('added-from-repo1');
         $repo1Commit = $this->dir()->addAndCommitAll('added-from-repo1');
@@ -100,8 +100,8 @@ class RemoteTest extends GitTestCase {
     }
 
     /**
-     * @depends testCheckoutBranchFromRemote
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testCheckoutBranchFromRemote')]
     public function testDeletionOfBranchFromRemote() {
         // Make sure we not on the branch being deleted.
         $this->repo()->switchBranch($this->repo()->getBranch('main'));

@@ -24,6 +24,7 @@ class PartialBranch implements CommitishInterace {
     /**
      * @inheritdoc
      */
+    #[\Override]
     public function getCommitish(): string {
         // A branch name can be safely used in place of a git hash.
         // Git will resolve it to it's current HEAD commit.

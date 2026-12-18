@@ -7,7 +7,7 @@
 
 namespace Garden\Git;
 
-class Author {
+final class Author {
 
     /** @var string */
     private $name;

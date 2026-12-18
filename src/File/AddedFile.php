@@ -10,4 +10,4 @@ namespace Garden\Git\File;
 /**
  * Represents a file in
  */
-class AddedFile extends AbstractFile {}
+final class AddedFile extends AbstractFile {}

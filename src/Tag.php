@@ -12,10 +12,10 @@ use Garden\Git\Schema\GitSchema;
 use Garden\Schema\Schema;
 use Garden\Schema\ValidationException;
 
-class Tag implements AuthorableInterface, CommitishInterace {
+final class Tag implements AuthorableInterface, CommitishInterace {
 
-    public const SORT_NEWEST_COMMIT = "-*committerdate";
-    public const SORT_NEWEST_VERSION = "-version:refname";
+    public const string SORT_NEWEST_COMMIT = "-*committerdate";
+    public const string SORT_NEWEST_VERSION = "-version:refname";
 
     /** @var string */
     private $name;
@@ -172,6 +172,7 @@ FORMAT;
     /**
      * @return string
      */
+    #[\Override]
     public function getCommitish(): string {
         return $this->getCommit()->getCommitish();
     }
@@ -179,6 +180,7 @@ FORMAT;
     /**
      * @return Author|null
      */
+    #[\Override]
     public function getAuthor(): ?Author {
         return $this->author;
     }
@@ -186,6 +188,7 @@ FORMAT;
     /**
      * @return \DateTimeInterface|null
      */
+    #[\Override]
     public function getDate(): ?\DateTimeInterface {
         return $this->date;
     }

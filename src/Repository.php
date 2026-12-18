@@ -171,7 +171,7 @@ class Repository {
      *
      * @throws GitException
      */
-    public function getTags(CommitishInterace $commitish = null, string $sort = Tag::SORT_NEWEST_COMMIT): array {
+    public function getTags(?CommitishInterace $commitish = null, string $sort = Tag::SORT_NEWEST_COMMIT): array {
         $args = [
             // Notably the `git log` command is considered a "porcelain" command
             // and can be influenced by a user's .gitconfig.
@@ -338,7 +338,7 @@ class Repository {
 
         preg_match('/\s([^)]*)]/', $result, $m);
         $hash = $m[1] ?? null;
-        if (empty($hash)) {
+        if ($hash === null || $hash === '') {
             // This codepath really exists in case we are incompatible with some future git output format.
             // @codeCoverageIgnoreStart
             throw new GitException("Could not find commit-hash in commit result:\n" . $result);
@@ -589,7 +589,7 @@ class Repository {
      * @throws GitException
      * @throws NotFoundException
      */
-    public function createBranch(string $branchName, CommitishInterace $startPoint = null) {
+    public function createBranch(string $branchName, ?CommitishInterace $startPoint = null) {
         $existingBranch = $this->findBranch($branchName);
         if ($existingBranch !== null) {
             throw new GitException('Branch already exists: ' . $branchName);
@@ -621,14 +621,16 @@ class Repository {
             $branch->getName(),
         ]);
 
-        if ($pushDeleteToRemote && $branch->getRemoteName() !== null && $branch->getRemoteBranchName() !== null) {
+        $remoteName = $branch->getRemoteName();
+        $remoteBranchName = $branch->getRemoteBranchName();
+        if ($pushDeleteToRemote && $remoteName !== null && $remoteBranchName !== null) {
             $this->git([
                 'push',
-                $branch->getRemoteName(),
+                $remoteName,
                 '--delete',
                 // Be specific that it's a branch
                 // Otherwise we could have mismatch between tags and branches.
-                'refs/heads/' . $branch->getRemoteBranchName(),
+                'refs/heads/' . $remoteBranchName,
             ]);
         }
     }
@@ -636,7 +638,7 @@ class Repository {
     /**
      * Create a branch from a remote.
      *
-     * @param string|PartialBranch $branch The name of the new local branch.
+     * @param PartialBranch $branch The new local branch.
      * @param Remote $remote The remote to pull from.
      * @param string $remoteBranchName The name of the remote branch.
      *
@@ -650,8 +652,6 @@ class Repository {
         if ($existingBranch) {
             throw new GitException("Branch already exists: {$branch->getName()}");
         }
-
-        $remoteBranchName = $remoteBranchName ?? $existingBranch->getName();
 
         $upstreamName = $remote->getName() . '/' . $remoteBranchName;
 
@@ -740,7 +740,7 @@ class Repository {
      */
     public function pushBranch(Branch $branch, Remote $remote): Branch {
         $branchName = $branch->getName();
-        $remoteBranchName = $branch->getRemoteBranchName() ?: $branchName;
+        $remoteBranchName = $branch->getRemoteBranchName() ?? $branchName;
 
         $this->git([
             'push',
@@ -757,6 +757,8 @@ class Repository {
 
     /**
      * @throws GitException If the repository does not exist.
+     *
+     * @return void
      */
     private function validateRepositoryExists() {
         // Validate the directory.
